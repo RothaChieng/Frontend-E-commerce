@@ -51,6 +51,7 @@ function ProductDetail() {
             <h1>Product Detail</h1>
             <img src={product.image} alt="" />
             <h2>{product.title}</h2>
+            <p><strong style={{color: "red"}}>Price: ${product.price}</strong></p>
             
         </div>
     )

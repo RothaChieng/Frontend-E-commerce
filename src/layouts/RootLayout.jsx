@@ -1,8 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 import { Outlet, Link } from "react-router-dom";
-import "../App.css";
+import "../styles/App.css";
+import Footer from "../components/Footer";
+import MobileMenu from "../components/MobileMenu";
 
 function RootLayout() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div>
       <div className="free-shipping">
@@ -10,7 +14,7 @@ function RootLayout() {
       </div>
       <div className="header">
         <div className='logo'>
-          <div className="menu">
+          <div className="menu" onClick={() => setMenuOpen(true)}>
             <i className="fa-solid fa-bars"></i>
           </div>
           <div>
@@ -34,7 +38,9 @@ function RootLayout() {
 
       </div>
 
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
       <Outlet />
+      <Footer />
     </div>
   );
 }
